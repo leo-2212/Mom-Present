@@ -1,11 +1,29 @@
+# Daybloom — Render Blueprint
+# Web service (Node) + managed PostgreSQL, wired via fromDatabase.
+# Secrets: JWT_SECRET is platform-generated; AI_API_KEY is prompted once (sync: false)
+# and can be left empty — the app then uses its built-in offline planner.
 services:
   - type: web
-    name: Mom-present
+    name: daybloom
     runtime: node
     plan: free
-    region: singapore
-    branch: main
+    region: oregon
     buildCommand: npm install
-    startCommand: npm start
-    healthCheckPath: /healthz
-    autoDeploy: true
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: daybloom-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_API_KEY
+        sync: false
+
+databases:
+  - name: daybloom-db
+    plan: free
+    region: oregon
