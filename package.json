@@ -1,0 +1,16 @@
+{
+  "name": "mom-present",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A little full-stack New Year gift site for Mom - Node.js + Express, hosted on Render.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
