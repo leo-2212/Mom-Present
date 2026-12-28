@@ -4,13 +4,13 @@
 # and can be left empty — the app then uses its built-in offline planner.
 services:
   - type: web
-    name: daybloom
+    name: present-for-mom
     runtime: node
     plan: free
     region: singapore
     # The built frontend (~300 KB single-file app) is hosted as a static mirror on
-    # Render's CDN (daybloom-static.onrender.com) and fetched at build time.
-    buildCommand: npm install && mkdir -p public && curl -fsSL https://daybloom-static.onrender.com/ -o public/index.html && test $(wc -c < public/index.html) -gt 300000 && test $(grep -c "daybloom" public/index.html) -gt 5
+    # Render's CDN (mom-present.onrender.com) and fetched at build time.
+    buildCommand: npm install && mkdir -p public && curl -fsSL https://mom-present.onrender.com/ -o public/index.html && test $(wc -c < public/index.html) -gt 300000 && test $(grep -c "daybloom" public/index.html) -gt 5
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:

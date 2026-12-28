@@ -27,8 +27,8 @@ Render PostgreSQL (users, user_data jsonb, ai_logs)
 ## Where the frontend lives
 
 The single-file frontend (`public/index.html`, ~300 KB of HTML/CSS/JS inlined) is hosted
-as a compressed build artifact on a companion Render static site, **daybloom-static**
-(<https://daybloom-static.onrender.com/>). At build time this repo's web service fetches
+as a compressed build artifact on a companion Render static site, **mom-present**
+(<https://mom-present.onrender.com/>). At build time this repo's web service fetches
 it, verifies it (size + marker checks), and serves it from `public/`. The editable
 sources (shell, CSS, view modules) live in the app workspace.
 
@@ -36,7 +36,7 @@ sources (shell, CSS, view modules) live in the app workspace.
 
 ```bash
 npm install
-mkdir -p public && curl -fsSL https://daybloom-static.onrender.com/ -o public/index.html
+mkdir -p public && curl -fsSL https://mom-present.onrender.com/ -o public/index.html
 npm start          # http://localhost:3000 — uses a JSON file store (./var) without DATABASE_URL
 ```
 
