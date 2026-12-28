@@ -7,10 +7,10 @@ services:
     name: daybloom
     runtime: node
     plan: free
-    region: oregon
-    # The frontend (public/index.html) is stored gzip-compressed in assets/frontend/
-    # (frontend.b64.*) and decoded at build time — keeps the repo light.
-    buildCommand: npm install && mkdir -p public && cat assets/frontend/frontend.b64.* | base64 -d | gunzip > public/index.html && test $(wc -c < public/index.html) -gt 300000
+    region: singapore
+    # The built frontend (~300 KB single-file app) is hosted as a static mirror on
+    # Render's CDN (daybloom-static.onrender.com) and fetched at build time.
+    buildCommand: npm install && mkdir -p public && curl -fsSL https://daybloom-static.onrender.com/ -o public/index.html && test $(wc -c < public/index.html) -gt 300000 && test $(grep -c "daybloom" public/index.html) -gt 5
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
@@ -28,4 +28,4 @@ services:
 databases:
   - name: daybloom-db
     plan: free
-    region: oregon
+    region: singapore

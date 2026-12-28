@@ -12,28 +12,35 @@ Node/Express API (server.js — auth, data sync, AI proxy, static hosting)
 Render PostgreSQL (users, user_data jsonb, ai_logs)
 ```
 
+- **Everything is free**: every theme, the AI co-planner, mood insights, routines, focus timer — all features are included for every account. There is no premium tier and no upgrade prompts.
 - **Accounts**: email + password, bcrypt-hashed, JWT sessions (30 days). Created on the API — no more device-only accounts when you pick ☁️ Cloud sync.
 - **Data sync**: the app pushes its whole planner document (activities, tasks, lists, routines, mood entries, reflections, focus sessions, preferences) on every change (debounced), and pulls it on sign-in. One row per user — only your rows, enforced by user-scoped queries.
 - **AI**: `POST /api/ai/co-planner` proxies a model provider **server-side** (key never reaches the browser), validates the structured JSON output, rate-limits per user. If no key is configured the frontend transparently uses its built-in offline planner.
-- **Everything is free**: every theme, the AI co-planner, mood insights, routines, focus timer — all features are included for every account. There is no premium tier.
-- **Frontend without a backend** (`download/daybloom-life-planner/index.html`): identical app, adapter stays inert, everything stays in the browser.
+
+## Sign in & sign out (all account kinds)
+
+- **Cloud sync account** (recommended on the hosted deploy): email + password, stored in PostgreSQL with a bcrypt hash; the JWT keeps you signed in for 30 days.
+- **This-device account**: created in the browser when ☁️ Cloud sync is off; data lives in localStorage.
+- **Guest mode**: full app, nothing leaves the device.
+- **Sign out** (Settings → bottom button) works for all three kinds: it clears the session and JWT and always returns you to the sign-in screen. Your saved data stays and reappears when you sign back in.
+
+## Where the frontend lives
+
+The single-file frontend (`public/index.html`, ~300 KB of HTML/CSS/JS inlined) is hosted
+as a compressed build artifact on a companion Render static site, **daybloom-static**
+(<https://daybloom-static.onrender.com/>). At build time this repo's web service fetches
+it, verifies it (size + marker checks), and serves it from `public/`. The editable
+sources (shell, CSS, view modules) live in the app workspace.
 
 ## Run locally
 
 ```bash
 npm install
-mkdir -p public && cat assets/frontend/frontend.b64.* | base64 -d | gunzip > public/index.html
+mkdir -p public && curl -fsSL https://daybloom-static.onrender.com/ -o public/index.html
 npm start          # http://localhost:3000 — uses a JSON file store (./var) without DATABASE_URL
 ```
 
 Optional local Postgres: set `DATABASE_URL=postgres://…` and the server applies `schema.sql` on boot.
-
-## How sign-in and sign-out work
-
-- **Cloud sync account** (recommended on the hosted deploy): email + password, stored in PostgreSQL with a bcrypt hash; the JWT keeps you signed in for 30 days.
-- **This-device account**: created in the browser when ☁️ Cloud sync is off; data lives in localStorage.
-- **Guest mode**: full app, nothing leaves the device.
-- **Sign out** (Settings, bottom button) works for all three: it clears the session and JWT and returns you to the sign-in screen. Your saved data stays and reappears when you sign back in.
 
 ## Environment variables
 
